@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================
+   FIGMA PRIMITIVE COLORS
+===================================== */
+
+:root {
+  /* =========================
+     SOLID COLORS
+  ========================= */
+
+  /* B&W */
+  --white: #ffffff;
+  --black: #000000;
+
+  /* DEFAULT */
+  --default-50: #fafafa;
+  --default-100: #f4f4f5;
+  --default-200: #e4e4e7;
+  --default-300: #d4d4d8;
+  --default-400: #a1a1aa;
+  --default-500: #71717a;
+  --default-600: #52525b;
+  --default-700: #3f3f46;
+  --default-800: #27272a;
+  --default-900: #18181b;
+
+  /* SUCCESS */
+  --success-50: #e8faf0;
+  --success-100: #d1f4e0;
+  --success-200: #a2e9c1;
+  --success-300: #74dfa2;
+  --success-400: #45d483;
+  --success-500: #17c964;
+  --success-600: #12a150;
+  --success-700: #0e793c;
+  --success-800: #095028;
+  --success-900: #095028;
+
+  /* WARNING */
+  --warning-50: #fefce8;
+  --warning-100: #fdedd3;
+  --warning-200: #fbdba7;
+  --warning-300: #f9c97c;
+  --warning-400: #f7b750;
+  --warning-500: #f5a524;
+  --warning-600: #c4841d;
+  --warning-700: #936316;
+  --warning-800: #62420e;
+  --warning-900: #312107;
+
+  /* DANGER */
+  --danger-50: #fee7ef;
+  --danger-100: #fdd0df;
+  --danger-200: #faa0bf;
+  --danger-300: #f871a0;
+  --danger-400: #f54180;
+  --danger-500: #f31260;
+  --danger-600: #c20e4d;
+  --danger-700: #920b3a;
+  --danger-800: #610726;
+  --danger-900: #310413;
+
+  /* =========================
+     TRANSPARENT COLORS
+  ========================= */
+
+  /* DEFAULT */
+  --default-light-100: rgba(113, 113, 122, 0.08);
+  --default-light-200: rgba(113, 113, 122, 0.16);
+  --default-dark-100: rgba(161, 161, 170, 0.08);
+  --default-dark-200: rgba(161, 161, 170, 0.16);
+
+  /* SUCCESS */
+  --success-light-100: rgba(23, 201, 100, 0.08);
+  --success-light-200: rgba(23, 201, 100, 0.16);
+  --success-dark-100: rgba(69, 212, 131, 0.08);
+  --success-dark-200: rgba(69, 212, 131, 0.16);
+
+  /* WARNING */
+  --warning-light-100: rgba(245, 165, 36, 0.08);
+  --warning-light-200: rgba(245, 165, 36, 0.16);
+  --warning-dark-100: rgba(247, 183, 80, 0.08);
+  --warning-dark-200: rgba(247, 183, 80, 0.16);
+
+  /* DANGER */
+  --danger-light-100: rgba(243, 18, 96, 0.08);
+  --danger-light-200: rgba(243, 18, 96, 0.16);
+  --danger-dark-100: rgba(245, 65, 128, 0.08);
+  --danger-dark-200: rgba(245, 65, 128, 0.16);
+}
+
+/* =========================
+   LIGHT THEME (DEFAULT)
+========================= */
+
+:root {
+  /* TEXT */
+  --text-100: var(--default-900);
+  --text-100-light: var(--default-900);
+  --text-200: var(--default-700);
+  --text-300: var(--default-600);
+  --text-static: var(--white);
+  --text-inverted: var(--white);
+  --text-inverted-v2: var(--default-300);
+
+  /* BACKGROUND */
+  --bg-base: var(--default-50);
+  --bg-100: var(--white);
+  --bg-200: var(--default-100);
+  --bg-300: var(--default-100);
+  --bg-400: var(--default-50);
+  --bg-white: var(--white);
+  --bg-black: var(--black);
+
+  /* BORDER */
+  --border-100: var(--default-200);
+  --border-200-input: var(--default-300);
+  --border-300-tiny: var(--default-100);
+}
+
+/* =========================
+   DARK THEME
+   NativeWind dark variables
+========================= */
+
+.dark:root {
+  /* TEXT */
+  --text-100: var(--white);
+  --text-100-light: var(--default-50);
+  --text-200: var(--default-300);
+  --text-300: var(--default-300);
+  --text-static: var(--white);
+  --text-inverted: var(--default-900);
+  --text-inverted-v2: var(--default-600);
+
+  /* BACKGROUND */
+  --bg-base: var(--black);
+  --bg-100: var(--default-900);
+  --bg-200: var(--default-800);
+  --bg-300: var(--default-900);
+  --bg-400: var(--default-900);
+  --bg-white: var(--black);
+  --bg-black: var(--white);
+
+  /* BORDER */
+  --border-100: var(--default-800);
+  --border-200-input: var(--default-700);
+  --border-300-tiny: var(--default-800);
+}
