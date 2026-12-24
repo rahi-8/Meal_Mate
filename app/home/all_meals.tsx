@@ -1,13 +1,12 @@
 import { View, Text, Pressable, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import React, { useMemo, useState } from 'react';
-import { MaterialIcons, SimpleLineIcons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 
-import BreakfastIcon from '../../assets/icons/Breakfast.svg';
-import LunchIcon from '../../assets/icons/Lunch.svg';
-import DinnerIcon from '../../assets/icons/Dinner.svg';
-import { MaterialIcon } from '@/components/Icons';
+
+
+
+import { MaterialIcon , SimpleLineIcon , BreakfastIcon, LunchIcon , DinnerIcon} from '@/components/Icons';
 
 const MEMBERS = [
   {
@@ -103,7 +102,7 @@ const AllMeals = () => {
   });
 
   return (
-    <SafeAreaView className={`flex-1 bg-base`}>
+    <SafeAreaView className={`flex-1 bg-100 border-300-tiny`}>
       <ScrollView className={`flex-1 bg-base `} contentContainerStyle={{ paddingBottom: 100 }}>        
         <View className={` bg-base `}>
     
@@ -119,7 +118,7 @@ const AllMeals = () => {
       <View className="px-5 py-2 mt-5">
         <View className={`flex-row items-center justify-between rounded-xl border px-4 py-5  bg-100 border-100`}>
           <Pressable onPress={() => changeDate(-1)}>
-            <SimpleLineIcons name="arrow-left" size={18} className='text-300'/>
+            <SimpleLineIcon name="arrow-left" size={18} className='text-300'/>
           </Pressable>
 
           <Text className={`text-center font-semibold text-200`}>
@@ -127,7 +126,7 @@ const AllMeals = () => {
           </Text>
 
           <Pressable onPress={() => changeDate(1)}>
-            <SimpleLineIcons name="arrow-right" size={18} className="text-300"/>
+            <SimpleLineIcon name="arrow-right" size={18} className="text-300"/>
           </Pressable>
         </View>
       </View>
@@ -164,21 +163,21 @@ const AllMeals = () => {
               {/* Meal Details */}
               <View className="flex-row items-center justify-between p-5">
                 <View className="flex-row items-center">
-                  <BreakfastIcon width={18} height={18} className="text-300"/>
+                  <BreakfastIcon width={16} height={16} className="text-300"/>
                   <Text className={`pl-2 text-200`}>
                     Breakfast: {Number(member.breakfast || 0)}
                   </Text>
                 </View>
 
                 <View className="flex-row items-center">
-                  <LunchIcon width={18} height={18} className="text-300"/>
+                  <LunchIcon width={16} height={16} className="text-300"/>
                   <Text className={`pl-2 text-200`}>
                     Lunch: {Number(member.lunch || 0)}
                   </Text>
                 </View>
 
                 <View className="flex-row items-center">
-                  <DinnerIcon width={18} height={18} className="text-300"/>
+                  <DinnerIcon width={16} height={16} className="text-300"/>
                   <Text className={`pl-2 text-200`}>
                     Dinner: {Number(member.dinner || 0)}
                   </Text>
@@ -197,21 +196,21 @@ const AllMeals = () => {
           {/* Meal Counts */}
           <View className="flex-row items-center justify-between mx-5 py-5">
             <View className="flex-row items-center">
-              <BreakfastIcon width={18} height={18} className="text-300"/>
+              <BreakfastIcon width={20} height={20} className="text-300"/>
               <Text className={`pl-2 text-200`}> Breakfast:{` `}
                 <Text className={`text-lg font-bold text-100`}> {totals.breakfast} </Text>
               </Text>
             </View>
 
             <View className="flex-row items-center">
-              <LunchIcon width={18} height={18} className="text-300"/>
+              <LunchIcon width={20} height={20} className="text-300"/>
               <Text className={`pl-2 text-200`}> Lunch:{` `}
                 <Text className={`text-lg font-bold text-100`}> {totals.lunch} </Text>
               </Text>
             </View>
 
             <View className="flex-row items-center">
-              <DinnerIcon width={18} height={18} className="text-300"/>
+              <DinnerIcon width={20} height={20} className="text-300"/>
               <Text className={`pl-2 text-200`}> Dinner:{` `}
                 <Text className={`text-lg font-bold text-100`}> {totals.dinner} </Text>
               </Text>

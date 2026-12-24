@@ -1,8 +1,9 @@
-import { AntDesign, MaterialIcons } from "@expo/vector-icons";
+
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Clipboard from "expo-clipboard";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
+import { MaterialIcon, Add1Icon, CopyIcon, MoreIcon, AntDesignIcon } from '@/components/Icons';
 import {
   Alert,
   Pressable,
@@ -13,10 +14,8 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import Add1Icon from "../../assets/icons/add-1.svg";
-import CopyIcon from "../../assets/icons/copy.svg";
-import MoreIcon from "../../assets/icons/more.svg";
 import AddMemberModal from "../tabs/AddMemberModal";
+import DeleteMemberModal from "../tabs/DeleteMemberModal";
 import EditMemberModal from "../tabs/EditMemberModal";
 
 interface MemberType {
@@ -77,6 +76,8 @@ const Member = () => {
   const [activeMenuId, setActiveMenuId] = useState<string | null>(null);
   const [showMember, setShowMember] = useState(false);
   const [editingMember, setEditingMember] = useState<MemberType | null>(null);
+  const [deletingMember, setDeletingMember] =
+    useState<MemberType | null>(null);
 
   // Search members
   const filteredMembers = members.filter((member) =>
@@ -200,6 +201,34 @@ const Member = () => {
     }
   };
 
+  // Delete an existing member and save changes
+  const handleDeleteMember = async (id: string) => {
+    try {
+      const storedData = await AsyncStorage.getItem("members");
+      const parsedData: unknown = storedData
+        ? JSON.parse(storedData)
+        : INITIAL_MEMBERS;
+
+      if (!Array.isArray(parsedData)) {
+        throw new Error("Invalid members data");
+      }
+
+      const currentMembers = parsedData as MemberType[];
+      const updatedMembers = currentMembers.filter(
+        (member) => String(member.id) !== String(id),
+      );
+
+      await AsyncStorage.setItem("members", JSON.stringify(updatedMembers));
+
+      setMembers(updatedMembers);
+      setDeletingMember(null);
+      setActiveMenuId(null);
+    } catch (error) {
+      console.error("Error deleting member:", error);
+      Alert.alert("Error", "Unable to delete member. Please try again.");
+    }
+  };
+
   // Load members whenever this screen becomes active
   useFocusEffect(
     useCallback(() => {
@@ -246,7 +275,7 @@ const Member = () => {
   );
 
   return (
-    <SafeAreaView className={`flex-1 bg-base`}>
+    <SafeAreaView className={`flex-1 bg-100 border-300-tiny`}>
       <ScrollView
         className={`flex-1 bg-base`}
         contentContainerStyle={{ paddingBottom: 120 }}
@@ -257,10 +286,10 @@ const Member = () => {
           <View className="mb-5">
             <Pressable
               className={`flex-row items-center border-b-2 px-5 py-8 bg-100 border-300-tiny`} onPress={() => router.push("../tabs/Home")} >
-              <MaterialIcons
+              <MaterialIcon
                 name="keyboard-arrow-left"
                 size={32}
-                color="text-300"
+                className="text-300"
               />
 
               <Text
@@ -279,14 +308,14 @@ const Member = () => {
             <View
               className={`flex-row items-center rounded-xl border-2 px-4 py-3 bg-100 border-100`}
             >
-              <MaterialIcons name="search" size={24} color="text-300" />
+              <MaterialIcon name="search" size={24} className="text-300" />
 
               <TextInput
                 value={search}
                 onChangeText={setSearch}
                 placeholder="Search members..."
-                placeholderTextColor="primary-500"
-                className={`ml-3 flex-1 text-base text-100`}
+
+                className={`ml-3 flex-1 text-base text-100 placeholder:primary-500 `}
               />
             </View>
           </View>
@@ -308,15 +337,15 @@ const Member = () => {
                     {/* Edit Button */}
                     {isMenuOpen && (
                       <Pressable
-                        className={`mr-2 h-[110px] w-[55px] items-center justify-center rounded-xl success-100`}
+                        className="mr-2 h-[110px] w-[55px] items-center justify-center rounded-xl bg-success-100"
                         onPress={() => {
                           setActiveMenuId(null);
                           setEditingMember(member);
                         }}
                       >
-                        <AntDesign name="edit" size={20} color="success-900" />
+                        <AntDesignIcon name="edit" size={20} className="text-success-900" />
                         <Text
-                          className={`mt-1 text-[10px] font-medium success-900`}
+                          className={`mt-1 text-[10px] font-medium text-success-900`}
                         >
                           Edit
                         </Text>
@@ -358,7 +387,7 @@ const Member = () => {
                             onPress={() => copyPhone(member.phone)}
                             hitSlop={8}
                           >
-                            <CopyIcon width={18} height={18} color="text-200" />
+                            <CopyIcon width={18} height={18} className="text-200" />
                           </Pressable>
                         </View>
 
@@ -373,29 +402,22 @@ const Member = () => {
                         className="p-1"
                         hitSlop={8}
                       >
-                        <MoreIcon width={24} height={24} color="text-200" />
+                        <MoreIcon width={24} height={24} className="text-200" />
                       </Pressable>
                     </View>
 
                     {/* Delete Button */}
                     {isMenuOpen && (
                       <Pressable
-                        className={`ml-2 h-[110px] w-[55px] items-center justify-center rounded-xl danger-100`}
+                        className="ml-2 h-[110px] w-[55px] items-center justify-center rounded-xl bg-danger-100"
                         onPress={() => {
                           setActiveMenuId(null);
-
-                          router.push({
-                            pathname: "./DeleteMemberModal",
-                            params: {
-                              id: member.id,
-                              name: member.name,
-                            },
-                          });
+                          setDeletingMember(member);
                         }}
                       >
-                        <AntDesign name="delete" size={20} color="danger-800" />
+                        <AntDesignIcon name="delete" size={20} className="text-danger-800" />
                         <Text
-                          className={`mt-1 text-[10px] font-medium danger-800`}
+                          className="mt-1 text-[10px] font-medium text-danger-800"
                         >
                           Delete
                         </Text>
@@ -414,7 +436,7 @@ const Member = () => {
         className={`absolute bottom-8 right-6 h-16 w-16 items-center justify-center rounded-2xl bg-black`}
         onPress={() => setShowMember(true)}
       >
-        <Add1Icon width={32} height={32} color="text-inverted" />
+        <Add1Icon width={32} height={32} className="text-inverted" />
       </Pressable>
 
       {/* Edit Member Modal */}
@@ -423,6 +445,14 @@ const Member = () => {
         member={editingMember}
         onCancel={() => setEditingMember(null)}
         onSave={handleEditMember}
+      />
+
+      {/* Delete Member Modal */}
+      <DeleteMemberModal
+        isVisible={deletingMember !== null}
+        member={deletingMember}
+        onCancel={() => setDeletingMember(null)}
+        onDelete={handleDeleteMember}
       />
 
       {/* Add Member Modal */}

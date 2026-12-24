@@ -136,7 +136,7 @@ const Home = () => {
           <View className="flex-row justify-between mx-5 py-1">
             <View className="flex-1 flex-col rounded-xl items-center shadow-md p-4 mr-1 border-300-tiny bg-100">
               <View
-                className={`h-[44] w-[44] rounded-xl items-center justify-center  primary-trans-100`}
+                className={`h-[44] w-[44] rounded-xl items-center justify-center  bg-primary-trans-100`}
               >
                 <BreakfastIcon2 width={24} height={24} className="text-200" />
               </View>

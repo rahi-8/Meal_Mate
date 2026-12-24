@@ -1,14 +1,10 @@
 import { View, Text, Pressable, ScrollView } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import React, { useState } from 'react'
-import { MaterialIcons, SimpleLineIcons } 
-from "@expo/vector-icons";
+
 import { router, useLocalSearchParams } from 'expo-router'
-import BreakfastIcon from "../../assets/icons/Breakfast.svg";
-import LunchIcon from "../../assets/icons/Lunch.svg";
-import DinnerIcon from "../../assets/icons/Dinner.svg";
-import ExportIcon from "../../assets/icons/export.svg";
 import ExportModal from "./export";
+import { MaterialIcon , SimpleLineIcon, BreakfastIcon, LunchIcon , DinnerIcon , ExportIcon} from '@/components/Icons';
 
 
 const MealRecord = () => {
@@ -41,7 +37,7 @@ const MealRecord = () => {
 
       <View className="mb-5">
         <Pressable className={`flex-row items-center  px-5 py-10 border-300-tiny bg-100`} onPress={() => router.push("/tabs/Meal")} >
-          <MaterialIcons name="keyboard-arrow-left" size={32} className="text-300" />
+          <MaterialIcon name="keyboard-arrow-left" size={32} className="text-300" />
           <Text className={`ml-3 text-center font-semibold flex-1 text-xl text-100`}> Meals Record </Text>
         </Pressable>
       </View>
@@ -50,13 +46,13 @@ const MealRecord = () => {
       <View className="px-5 py-2">
         <View className={`flex-row items-center justify-between rounded-xl border-2 px-4 py-5  border-100 bg-100`}>
           <Pressable onPress={() => changeMonth(-1)}>
-            <SimpleLineIcons name="arrow-left" size={18} className="text-300" />
+            <SimpleLineIcon name="arrow-left" size={18} className="text-300" />
           </Pressable>
 
           <Text className={` font-semibold  text-200`}> {formattedMonth} </Text>
 
           <Pressable onPress={() => changeMonth(1)}>
-            <SimpleLineIcons name="arrow-right" size={18} className="text-300"/>
+            <SimpleLineIcon name="arrow-right" size={18} className="text-300"/>
           </Pressable>
 
         </View>

@@ -1,11 +1,10 @@
 import React, { useState } from "react";
 import { View, Text, Pressable, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { MaterialIcons, SimpleLineIcons } from "@expo/vector-icons";
 import { router } from "expo-router";
-import ExportIcon from "../../assets/icons/export.svg";
-import ExportModal from "../tabs/export";
 
+import ExportModal from "../tabs/export";
+import { MaterialIcon , SimpleLineIcon, ExportIcon } from '@/components/Icons';
 
 const MEMBERS = [
   {
@@ -67,7 +66,7 @@ const MonthlyReport = () => {
 
 
         <Pressable className={`mb-5  flex-row items-center border-b-2 px-5 py-10 bg-100 border-300-tiny`} onPress={() => router.back()} >
-          <MaterialIcons name="keyboard-arrow-left" size={32} color="text-300" />
+          <MaterialIcon name="keyboard-arrow-left" size={32} className="text-300" />
           <Text className={`ml-3 flex-1 text-center text-xl font-semibold text-100`}>  Monthly Report </Text>
           <View className="w-8" />
         </Pressable>
@@ -75,13 +74,13 @@ const MonthlyReport = () => {
         {/* Month Selector */}
         <View className={`mx-5 my-5 flex-row items-center justify-between rounded-xl border-2  px-4 py-5 bg-100 border-100`} >
           <Pressable onPress={() => changeMonth(-1)}>
-            <SimpleLineIcons name="arrow-left" size={18} color="text-300" />
+            <SimpleLineIcon name="arrow-left" size={18} className="text-300" />
           </Pressable>
 
           <Text className={`font-semibold text-200`}> {formattedMonth}</Text>
 
           <Pressable onPress={() => changeMonth(1)}>
-            <SimpleLineIcons name="arrow-right" size={18} color="text-300" />
+            <SimpleLineIcon name="arrow-right" size={18} className="text-300" />
           </Pressable>
         </View>
 
@@ -143,8 +142,8 @@ const MonthlyReport = () => {
         </ScrollView>
 
 
-          <Pressable className="flex-row items-center justify-center  m-6 rounded-xl border primary-400 px-5 py-5" onPress={() => setShowExport(true)} >
-            <ExportIcon width={18} height={18} color="text-100" />
+          <Pressable className="flex-row items-center justify-center  m-6 rounded-xl border border-300 px-5 py-5" onPress={() => setShowExport(true)} >
+            <ExportIcon width={18} height={18} className="text-100" />
             <Text className={`ml-2 text-xl text-100`}> Export </Text>
           </Pressable>
 

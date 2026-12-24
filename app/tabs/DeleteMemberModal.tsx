@@ -11,46 +11,41 @@ import {
 } from "react-native";
 
 import { BlurView } from "expo-blur";
-import { router, useLocalSearchParams } from "expo-router";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import DeleteIcon from "../../assets/icons/Delete.svg";
 import { useTheme } from "../../context/ThemeContext";
 
-interface Member {
+export interface DeleteMember {
   id: string;
   name: string;
-  phone: string;
-  joindate: string;
 }
 
-const DeleteMemberModal = () => {
+interface DeleteMemberModalProps {
+  isVisible?: boolean;
+  member?: DeleteMember | null;
+  onCancel?: () => void;
+  onDelete?: (id: string) => void | Promise<void>;
+}
+
+const DeleteMemberModal = ({
+  isVisible = false,
+  member = null,
+  onCancel = () => {},
+  onDelete,
+}: DeleteMemberModalProps) => {
   const { isDark } = useTheme();
-  const params = useLocalSearchParams<{
-    id?: string | string[];
-    name?: string | string[];
-  }>();
-
-  const memberId = Array.isArray(params.id)
-    ? params.id[0]
-    : params.id;
-
-  const memberName = Array.isArray(params.name)
-    ? params.name[0]
-    : params.name;
-
   const [isDeleting, setIsDeleting] = useState(false);
 
   const handleCancel = () => {
     if (isDeleting) return;
 
-    router.back();
+    onCancel();
   };
 
   const handleDelete = async () => {
     if (isDeleting) return;
 
-    if (!memberId) {
+    if (!member || !onDelete) {
       Alert.alert(
         "Member Not Found",
         "Please select a member again."
@@ -60,45 +55,7 @@ const DeleteMemberModal = () => {
 
     try {
       setIsDeleting(true);
-
-      const storedData = await AsyncStorage.getItem("members");
-
-      if (!storedData) {
-        Alert.alert(
-          "No Data Found",
-          "The member list could not be loaded."
-        );
-        return;
-      }
-
-      const members: Member[] = JSON.parse(storedData);
-
-      if (!Array.isArray(members)) {
-        throw new Error("Invalid members data.");
-      }
-
-      const memberExists = members.some(
-        (member) => String(member.id) === String(memberId)
-      );
-
-      if (!memberExists) {
-        Alert.alert(
-          "Member Not Found",
-          "This member may have already been deleted."
-        );
-        return;
-      }
-
-      const updatedMembers = members.filter(
-        (member) => String(member.id) !== String(memberId)
-      );
-
-      await AsyncStorage.setItem(
-        "members",
-        JSON.stringify(updatedMembers)
-      );
-
-      router.back();
+      await onDelete(member.id);
     } catch (error) {
       console.error("Error deleting member:", error);
 
@@ -115,7 +72,7 @@ const DeleteMemberModal = () => {
     <Modal
       animationType="slide"
       transparent
-      visible
+      visible={isVisible}
       statusBarTranslucent
       onRequestClose={handleCancel}
     >
@@ -151,39 +108,39 @@ const DeleteMemberModal = () => {
             />
 
             <Text
-              className={`pt-5 text-center text-xl font-semibold text-100`}
+              className={`pt-5 text-center text-2xl font-semibold text-100`}
             >
               Delete
             </Text>
 
             <Text
-              className={`pb-1 text-center text-xl font-semibold text-100`}
+              className={`pb-1 text-center text-2xl font-semibold text-100`}
             >
-              {memberName || "this member"}?
+              {member?.name || "this member"}?
             </Text>
 
             <Text
               className={`px-4 pb-5 text-center text-base text-300`}
             >
               Are you sure you want to delete{" "}
-              {memberName || "this member"}? This action can’t be undone.
+              {member?.name || "this member"}? This action can’t be undone.
             </Text>
           </View>
 
           {/* Delete Button */}
           <Pressable
-            className={`mx-4 mt-6 min-h-12 items-center justify-center rounded-lg py-3 danger-500`}
-            onPress={handleDelete}
-            disabled={isDeleting}
-          >
-            {isDeleting ? (
-              <ActivityIndicator color={isDark ? "#FFFFFF" : "#18181B"} />
-            ) : (
-              <Text className="text-lg font-semibold text-static">
-                Delete
-              </Text>
-            )}
-          </Pressable>
+  className="mx-4 mt-6 min-h-12 items-center justify-center rounded-lg bg-danger-500 py-3"
+  onPress={handleDelete}
+  disabled={isDeleting}
+>
+  {isDeleting ? (
+    <ActivityIndicator color="#ffffff" />
+  ) : (
+    <Text className="text-lg font-semibold text-static">
+      Delete
+    </Text>
+  )}
+</Pressable>
 
           {/* Cancel Button */}
           <Pressable

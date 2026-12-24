@@ -12,14 +12,15 @@ import {
   View,
 } from "react-native";
 
-import { Feather, Ionicons } from "@expo/vector-icons";
+
 import DateTimePicker, {
   DateTimePickerEvent,
 } from "@react-native-community/datetimepicker";
 import { BlurView } from "expo-blur";
 
-import ProfileIcon from "../../assets/icons/profile.svg";
 import { useTheme } from "../../context/ThemeContext";
+
+import { Ionicon , FeatherIcon, Octicon} from '@/components/Icons';
 
 interface AddMemberProps {
   isVisible: boolean;
@@ -202,12 +203,11 @@ const AddMemberModal = ({ isVisible, onCancel, onAdd }: AddMemberProps) => {
               </Text>
 
               <View className={inputContainer}>
-                <ProfileIcon width={18} height={18} color="text-300" />
+                <Octicon  className="pl-3 text-300" name="person" size={14}/>
 
                 <TextInput
-                  className={`ml-3 flex-1 text-sm text-100 border-200-input `}
+                  className={`ml-3 flex-1 text-sm text-100 border-200-input placeholder:text-300`}
                   placeholder="e.g. Yeamin Sakib"
-                  placeholderTextColor="text-300"
                   value={name}
                   onChangeText={setName}
                   autoCapitalize="words"
@@ -223,12 +223,11 @@ const AddMemberModal = ({ isVisible, onCancel, onAdd }: AddMemberProps) => {
               </Text>
 
               <View className={inputContainer}>
-                <Feather name="phone" size={18} color="text-300" />
+                <FeatherIcon name="phone" size={18} className="text-300" />
 
                 <TextInput
-                  className={`ml-3 flex-1 text-sm text-100`}
+                  className={`ml-3 flex-1 text-sm text-100 placeholder:text-300`}
                   placeholder="017XXXXXXXX"
-                  placeholderTextColor="text-300"
                   value={phone}
                   onChangeText={(value) =>
                     setPhone(value.replace(/[^0-9+\-\s]/g, ""))
@@ -255,9 +254,8 @@ const AddMemberModal = ({ isVisible, onCancel, onAdd }: AddMemberProps) => {
 
               <View className={inputContainer}>
                 <TextInput
-                  className={`ml-1 flex-1 py-3 text-sm text-100`}
+                  className={`ml-1 flex-1 py-3 text-sm text-100 placeholder:text-300 `}
                   placeholder="DD/MM/YYYY"
-                  placeholderTextColor="text-300"
                   value={joinDate}
                   onChangeText={handleManualDateChange}
                   keyboardType="number-pad"
@@ -268,10 +266,10 @@ const AddMemberModal = ({ isVisible, onCancel, onAdd }: AddMemberProps) => {
                   onPress={() => setShowDatePicker((previous) => !previous)}
                   hitSlop={8}
                 >
-                  <Ionicons
+                  <Ionicon
                     name="calendar-outline"
                     size={22}
-                    color="text-300"
+                    className="text-300"
                   />
                 </Pressable>
               </View>

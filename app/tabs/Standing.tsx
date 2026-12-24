@@ -1,8 +1,4 @@
-import {
-  Ionicons,
-  MaterialIcons,
-  SimpleLineIcons,
-} from '@expo/vector-icons';
+
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import {
@@ -13,15 +9,12 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-
 import { useTheme } from '../../context/ThemeContext';
-import Add1Icon from '../../assets/icons/add-1.svg';
-import TrashIcon from '../../assets/icons/trash.svg';
-import UserIcon from '../../assets/icons/user.svg';
-import Wallet2Icon from '../../assets/icons/wallet-3.svg';
-import WalletMinus from '../../assets/icons/wallet-minus.svg';
+
 import AddMarketModal from '../../components/standing/AddMarketModal';
 import AddPaymentModal from '../../components/standing/AddPaymentModal';
+
+import { Ionicon, MaterialIcon , SimpleLineIcon , Add1Icon, Wallet2Icon , TrashIcon, WalletMinus, UserIcon } from '@/components/Icons';
 
 
 
@@ -328,7 +321,7 @@ const Standing = () => {
         <Text className={`text-sm text-200`}>
           {viewMode === 'monthly' ? 'Monthly' : 'Daily'}
         </Text>
-        <SimpleLineIcons
+        <SimpleLineIcon
           name="arrow-down"
           size={16}
           className="text-300"
@@ -370,7 +363,7 @@ const Standing = () => {
             className={`flex-row items-center justify-between rounded-xl border-2 w-64 px-4 py-4 border-100 bg-100`}
           >
             <Pressable onPress={() => changeMarketMonth(-1)}>
-              <SimpleLineIcons name="arrow-left" size={18} className="text-300" />
+              <SimpleLineIcon name="arrow-left" size={18} className="text-300" />
             </Pressable>
 
             <Text className={`font-semibold text-200`}>
@@ -378,7 +371,7 @@ const Standing = () => {
             </Text>
 
             <Pressable onPress={() => changeMarketMonth(1)}>
-              <SimpleLineIcons
+              <SimpleLineIcon
                 name="arrow-right"
                 size={18}
                 className="text-300"
@@ -411,7 +404,7 @@ const Standing = () => {
                 <Text className={`text-base font-semibold text-200`}>
                   {label}
                 </Text>
-                <Ionicons
+                <Ionicon
                   name={isExpanded ? 'chevron-up' : 'chevron-down'}
                   size={20}
                   className="text-300"
@@ -433,7 +426,7 @@ const Standing = () => {
                             </Text>
                           </View>
 
-                          <View className="mx-4 h-[1px] bg-[color:var(--border-100)]" />
+                          <View className="mx-4 h-[1px] bg-[className:var(--border-100)]" />
 
                           <View className="flex-row items-center justify-between p-4">
                             <Text className={`text-base font-medium text-100`}>
@@ -478,7 +471,7 @@ const Standing = () => {
             className={`flex-row items-center justify-between rounded-xl border-2 px-3 py-4 border-100 bg-100`}
           >
             <Pressable onPress={() => changeMarketDate(-1)}>
-              <SimpleLineIcons name="arrow-left" size={18} className="text-300" />
+              <SimpleLineIcon name="arrow-left" size={18} className="text-300" />
             </Pressable>
 
             <Text className={`mx-2 flex-1 text-center text-sm text-200`}>
@@ -486,7 +479,7 @@ const Standing = () => {
             </Text>
 
             <Pressable onPress={() => changeMarketDate(1)}>
-              <SimpleLineIcons
+              <SimpleLineIcon
                 name="arrow-right"
                 size={18}
                 className="text-300"
@@ -515,7 +508,7 @@ const Standing = () => {
               </Text>
             </View>
 
-            <View className="mx-5 h-[1px] bg-[color:var(--border-100)]" />
+            <View className="mx-5 h-[1px] bg-[className:var(--border-100)]" />
 
             <View className="flex-row items-center justify-between p-5">
               <Text className={`text-lg font-semibold text-100`}>
@@ -639,7 +632,7 @@ const Standing = () => {
             className={`flex-row items-center justify-between rounded-xl border-2 px-4 py-5 border-100 bg-100`}
           >
             <Pressable onPress={() => changePayMonth(-1)}>
-              <MaterialIcons
+              <MaterialIcon
                 name="keyboard-arrow-left"
                 size={26}
                 className="text-300"
@@ -649,7 +642,7 @@ const Standing = () => {
             <Text className={`font-semibold text-200`}>{formattedPayMonth}</Text>
 
             <Pressable onPress={() => changePayMonth(1)}>
-              <MaterialIcons
+              <MaterialIcon
                 name="keyboard-arrow-right"
                 size={26}
                 className="text-300"
@@ -708,7 +701,7 @@ const Standing = () => {
   );
 
   // =========================================================================
-  // UTILITIES state — list (Bill detail alada file: app/home/utilities_Bill.tsx)
+  // UTILITIES state — app/home/utilities_Bill.tsx)
   // =========================================================================
 
   const [utilMonth, setUtilMonth] = useState(new Date(2026, 4, 1));
@@ -780,13 +773,13 @@ const Standing = () => {
           className={`flex-row items-center justify-between rounded-xl border-2 px-4 py-5 border-100 bg-100`}
         >
           <Pressable onPress={() => changeUtilMonth(-1)}>
-            <SimpleLineIcons name="arrow-left" size={18} className="text-300" />
+            <SimpleLineIcon name="arrow-left" size={18} className="text-300" />
           </Pressable>
 
           <Text className={`font-semibold text-200`}>{formattedUtilMonth}</Text>
 
           <Pressable onPress={() => changeUtilMonth(1)}>
-            <SimpleLineIcons
+            <SimpleLineIcon
               name="arrow-right"
               size={18}
               className="text-300"
@@ -795,7 +788,7 @@ const Standing = () => {
         </View>
       </View>
 
-      {/* Total Utilities Bill — tap korle Utilities Bill detail */}
+      {/* Total Utilities Bill  */}
       <View className="flex-row justify-between px-5 py-3">
         <Pressable
           className={`w-full flex-row items-center justify-between rounded-xl p-5 bg-[#FA8D491A]`}
@@ -805,7 +798,7 @@ const Standing = () => {
             <View
               className={`mr-3 h-[44px] w-[44px] items-center justify-center rounded-xl primary-trans-100`}
             >
-              <Wallet2Icon width={24} height={24} color="text-300" />
+              <Wallet2Icon width={24} height={24} className="text-300" />
             </View>
 
             <View>
@@ -817,10 +810,10 @@ const Standing = () => {
             </View>
           </View>
 
-          <MaterialIcons
+          <MaterialIcon
             name="keyboard-arrow-right"
             size={32}
-            color="#52525B"
+            className="text-300"
           />
         </Pressable>
       </View>
@@ -831,7 +824,7 @@ const Standing = () => {
           <View
             className={`h-[44px] w-[44px] items-center justify-center rounded-xl primary-trans-100`}
           >
-            <UserIcon width={24} height={24} color="text-300" />
+            <UserIcon width={24} height={24} className="text-300" />
           </View>
 
           <View className="flex-col items-start pl-3">
@@ -844,7 +837,7 @@ const Standing = () => {
           <View
             className={`h-[44px] w-[44px] items-center justify-center rounded-xl primary-trans-100`}
           >
-            <WalletMinus width={24} height={24} color="text-300" />
+            <WalletMinus width={24} height={24} className="text-300" />
           </View>
 
           <View className="flex-col items-start pl-3">
@@ -899,7 +892,7 @@ const Standing = () => {
                 onPress={() => handleDeleteBill(index)}
                 hitSlop={10}
               >
-                <TrashIcon width={24} height={24} color="text-300" />
+                <TrashIcon width={24} height={24} className="text-300" />
               </Pressable>
             </View>
           );
@@ -913,25 +906,23 @@ const Standing = () => {
             className={`flex-1 flex-row items-center rounded-xl border-2 px-3 py-3 border-100 bg-100`}
           >
             <TextInput
-              className={`my-2 mx-5 flex-1 rounded-xl border-2 px-5 py-2 text-sm ${
+              className={`my-2 mx-5 flex-1 rounded-xl border-2 px-5 py-2 text-sm placeholder:text-200 ${
                 isDark
                   ? 'border-[#27272A] text-white'
                   : 'border-[#E4E4E7] text-[#18181B]'
               }`}
               placeholder="Add Bill"
-              placeholderTextColor={isDark ? '#A1A1AA' : '#71717A'}
               value={billName}
               onChangeText={setBillName}
             />
 
             <TextInput
-              className={`w-20 my-2 mr-5 rounded-xl border-2 px-5 py-2 text-sm ${
+              className={`w-20 my-2 mr-5 rounded-xl border-2 px-5 py-2 text-sm placeholder:text-200 ${
                 isDark
                   ? 'border-[#27272A] text-white'
                   : 'border-[#E4E4E7] text-[#18181B]'
               }`}
               placeholder="৳0"
-              placeholderTextColor={isDark ? '#A1A1AA' : '#71717A'}
               keyboardType="decimal-pad"
               value={billAmount}
               onChangeText={setBillAmount}
@@ -949,10 +940,10 @@ const Standing = () => {
                 isDark ? 'bg-black' : 'bg-white'
               }`}
             >
-              <MaterialIcons
+              <MaterialIcon
                 name="check"
                 size={14}
-                color={isDark ? '#D4D4D8' : '#52525B'}
+                className="text-300"
               />
             </View>
           </Pressable>
@@ -962,13 +953,13 @@ const Standing = () => {
       {/* Add New & Reset All Buttons */}
       <View className="mx-5 my-2 flex-row items-center">
         <Pressable
-          className={`flex-1 flex-row items-center justify-center rounded-xl border py-4 border-primary-400`}
+          className={`flex-1 flex-row items-center justify-center rounded-xl border py-4 border-300`}
           onPress={() => setShowForm((prev) => !prev)}
         >
           <Add1Icon
             width={24}
             height={24}
-            color={isDark ? '#D4D4D8' : '#52525B'}
+            className={isDark ? '#D4D4D8' : '#52525B'}
           />
           <Text className={`ml-2 text-base font-semibold text-100-light`}>
             Add New
@@ -976,7 +967,7 @@ const Standing = () => {
         </Pressable>
 
         <Pressable
-          className={`ml-3 flex-1 items-center justify-center rounded-xl border py-4 bg-primary-100 border-100`}
+          className={`ml-3 flex-1 items-center justify-center rounded-xl border py-4 bg-100 border-100`}
           onPress={handleResetAll}
         >
           <Text className={`text-base font-semibold text-100-light`}>

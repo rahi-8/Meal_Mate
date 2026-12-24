@@ -10,12 +10,13 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
 import DateTimePicker, {
   DateTimePickerEvent,
 } from '@react-native-community/datetimepicker';
 import { useTheme } from '../../context/ThemeContext';
+import { Ionicon,  } from '@/components/Icons';
+
 
 const cn = (...classes: (string | false | null | undefined)[]) =>
   classes.filter(Boolean).join(' ');
@@ -314,7 +315,7 @@ const AddMarketModal = ({
                   }}
                   hitSlop={8}
                 >
-                  <Ionicons
+                  <Ionicon
                     name="calendar-outline"
                     size={22}
                     color={colors.icon}
@@ -398,7 +399,7 @@ const AddMarketModal = ({
                   {selectedMember?.name ?? 'Select Member'}
                 </Text>
 
-                <Ionicons
+                <Ionicon
                   name={showDropdown ? 'chevron-up' : 'chevron-down'}
                   size={20}
                   color={colors.icon}
@@ -437,7 +438,7 @@ const AddMarketModal = ({
                         </Text>
 
                         {selectedMemberId === member.id && (
-                          <Ionicons
+                          <Ionicon
                             name="checkmark"
                             size={20}
                             color={colors.icon}
@@ -506,19 +507,12 @@ const AddMarketModal = ({
 
             {/* Add Market */}
             <Pressable
-              className={cn(
-                'items-center rounded-lg py-5',
-                isValid
-                  ? 'bg-black'
-                  : isDark
-                    ? 'bg-black/50'
-                    : 'bg-black/40'
-              )}
-              disabled={!isValid}
+              className=" items-center rounded-lg py-5 bg-black border-default-900"
+             
               onPress={handleAdd}
             >
               <Text
-                className={cn( 'text-sm font-semibold', 'text-inverted' )} > Add Market
+                className= 'text-sm font-semibold text-inverted'  > Add Market
               </Text>
             </Pressable>
 

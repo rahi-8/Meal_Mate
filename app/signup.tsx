@@ -1,4 +1,3 @@
-import { Ionicons, MaterialCommunityIcons, Octicons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useState } from "react";
 import {
@@ -10,6 +9,8 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+
+import {MaterialCommunityIcon , Ionicon, Octicon} from "@/components/Icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "../context/ThemeContext";
 
@@ -17,7 +18,6 @@ const Signup = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const { theme } = useTheme();
-  const placeholderColor = theme === "dark" ? "#A1A1AA" : "#71717A";
   return (
     <SafeAreaView className="flex-1 bg-base">
       <KeyboardAvoidingView className="flex-1">
@@ -46,15 +46,15 @@ const Signup = () => {
             <View className=" py-3">
               <Text className="text-lg font-bold text-200">Name</Text>
               <View className="flex-row items-center border border-200-input rounded-md">
-                <Octicons
+                <Octicon
                   className="pl-3 text-300"
                   name="person"
                   size={14}
                 />
                 <TextInput
-                  placeholderTextColor={placeholderColor}
+                  
                   placeholder="e.g. Mahbubur Rahman Rahi"
-                  className="py-3 px-1 text-100"
+                  className="py-3 px-1 text-100 placeholder:text-300"
                 />
               </View>
             </View>
@@ -62,15 +62,14 @@ const Signup = () => {
             <View className=" py-3">
               <Text className="text-lg font-bold text-200">Email</Text>
               <View className="flex-row items-center border border-200-input rounded-md">
-                <MaterialCommunityIcons
+                <MaterialCommunityIcon
                   className="pl-3 text-300"
                   name="email-outline"
                   size={14}
                 />
                 <TextInput
-                  placeholderTextColor={placeholderColor}
                   placeholder="example@gmail.com"
-                  className="flex-1 py-3 text-100"
+                  className="flex-1 py-3 text-100 placeholder:text-300"
                 />
               </View>
             </View>
@@ -80,23 +79,22 @@ const Signup = () => {
 
               {/* Input + Eye-Icon*/}
               <View className="flex-row items-center border border-200-input rounded-md">
-                <MaterialCommunityIcons
+                <MaterialCommunityIcon
                   className="pl-3 text-300"
                   name="lock-outline"
                   size={14}
                 />
                 <TextInput
-                  placeholderTextColor={placeholderColor}
                   placeholder="************"
                   secureTextEntry={!showPassword}
-                  className="flex-1 py-3 text-100"
+                  className="flex-1 py-3 text-100 placeholder:text-300"
                 />
 
                 <TouchableOpacity
                   className="px-4 py-3 text-300"
                   onPress={() => setShowPassword(!showPassword)}
                 >
-                  <Ionicons
+                  <Ionicon
                     name={showPassword ? "eye-outline" : "eye-off-outline"}
                     size={20}
                     className="text-300"
@@ -111,23 +109,22 @@ const Signup = () => {
               </Text>
 
               <View className="flex-row items-center border border-200-input rounded-md">
-                <MaterialCommunityIcons
+                <MaterialCommunityIcon
                   className="pl-3 text-300"
                   name="lock-outline"
                   size={14}
                 />
                 <TextInput
-                  placeholder-style="text-300"
                   placeholder="************"
                   secureTextEntry={!showConfirmPassword}
-                  className="flex-1 py-3 text-100"
+                  className="flex-1 py-3 text-100 placeholder:text-300"
                 />
 
                 <TouchableOpacity
                   className="px-4 py-3 text-300"
                   onPress={() => setShowConfirmPassword(!showConfirmPassword)}
                 >
-                  <Ionicons
+                  <Ionicon
                     name={
                       showConfirmPassword ? "eye-outline" : "eye-off-outline"
                     }

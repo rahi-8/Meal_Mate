@@ -1,8 +1,9 @@
 import { View, Text, Pressable, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import React, { useMemo, useState } from 'react';
-import { MaterialIcons, SimpleLineIcons } from '@expo/vector-icons';
+
 import { router, useLocalSearchParams } from 'expo-router';
+import { MaterialIcon , SimpleLineIcon } from '@/components/Icons';
 
 const MEMBERS = [
   {
@@ -86,12 +87,12 @@ const MarketCost = () => {
   });
 
   return (
-    <SafeAreaView className={`flex-1 bg-base`}>
+    <SafeAreaView className={`flex-1 bg-100 border-300-tiny`}>
       <ScrollView className={`flex-1 bg-base`} contentContainerStyle={{ paddingBottom: 100 }}>        
         <View className={` bg-base`}>
         
           <Pressable className={`flex-row items-center  border-x-2 border-b-2  px-5 py-10 bg-100 border-300-tiny`} onPress={() => router.push('../tabs/Home')} >
-            <MaterialIcons name="keyboard-arrow-left" size={32} color="text-300" />
+            <MaterialIcon name="keyboard-arrow-left" size={28} className="text-300" />
             <Text className={`ml-3 flex-1 text-center text-xl font-semibold text-100`}> Market Cost </Text>
           </Pressable>
         </View>
@@ -100,13 +101,13 @@ const MarketCost = () => {
         <View className="px-5 pt-5 pb-2">
           <View className={`flex-row items-center justify-between rounded-xl border-2  px-4 py-5 bg-100 border-100`}>
             <Pressable onPress={() => changeDate(-1)}>
-              <SimpleLineIcons name="arrow-left" size={18} color="text-300"/>
+              <SimpleLineIcon name="arrow-left" size={18} className="text-300"/>
             </Pressable>
 
             <Text className={`text-center font-semibold text-200`}> {formattedDate} </Text>
 
             <Pressable onPress={() => changeDate(1)}>
-              <SimpleLineIcons name="arrow-right" size={18} color="text-300" />
+              <SimpleLineIcon name="arrow-right" size={18} className="text-300" />
             </Pressable>
 
           </View>
@@ -120,7 +121,7 @@ const MarketCost = () => {
         ) : (
           memberList.map((member: any) => (
 
-            <View key={member.id} className={`mx-5 my-2 rounded-xl border-2 boder-100 bg-100`} >
+            <View key={member.id} className={`mx-5 my-2 rounded-xl  boder-100 bg-100`} >
               {/* Member */}
               <View className="p-5">
                 <Text className={` text-base  text-100`}> {member.date || 'Unknown'} </Text>
@@ -143,7 +144,7 @@ const MarketCost = () => {
       </ScrollView>
 
       {/* Today's Total Cost */}
-        <View className="mx-5 mb-10 flex-row items-center justify-between py-5 ">
+        <View className="mx-5 mb-10 flex-row items-center justify-between py-5">
           <Text className={`text-2xl font-semibold text-100`}> {"Today's total cost"}</Text>
           <Text className={`text-3xl font-bold text-100`}> ৳{TotalCost} </Text>
 

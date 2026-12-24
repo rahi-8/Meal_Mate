@@ -1,4 +1,3 @@
-import { Ionicons, SimpleLineIcons } from "@expo/vector-icons"
 import { Checkbox } from 'expo-checkbox'
 import { useState } from 'react'
 import { Pressable, ScrollView, Text, View } from 'react-native'
@@ -7,6 +6,7 @@ import GuestModal from "./GuestModal"
 // import GuestModal from "../../../components/GuestModal"
 import { router } from 'expo-router'
 import { useTheme } from "../../context/ThemeContext"
+import { Ionicon , SimpleLineIcon,  } from '@/components/Icons';
 
 type MealChoice = {
   breakfast: boolean;
@@ -131,13 +131,13 @@ const Meal = () => {
   );
 
   return (
-    <SafeAreaView className={`flex-1 bg-base`}>
+    <SafeAreaView className={`flex-1 bg-100 border-300-tiny`}>
            <ScrollView className={`flex-1 bg-base `} contentContainerStyle={{ paddingBottom: 100 }}>        
               <View className={`h-full bg-base`}>
     
 
       <View className='mb-5'>
-        <View className={`flex-row items-center shadow-gray-800 px-5 py-10 border-300-tiny bg-base`} >
+        <View className={`flex-row items-center shadow-gray-800 px-5 py-10 border-300-tiny bg-100`} >
           <Text className={`ml-3 text-center font-semibold flex-1 text-xl text-100 `}>Meals </Text>
         </View>
       </View>
@@ -154,7 +154,7 @@ const Meal = () => {
           >
             <Text className={`flex-1 text-base font-normal   text-300 `}> Current Month Total Meals </Text>
             <Text className={`mr-4 text-base font-bold text-100 `}> {totalMeals} </Text>
-            <SimpleLineIcons name="arrow-right" size={18} className="text-default-700 dark:text-white" />
+            <SimpleLineIcon name="arrow-right" size={18} className="text-default-700 dark:text-white" />
           </Pressable>
         </View>
 
@@ -162,18 +162,18 @@ const Meal = () => {
         <View className="px-5 py-2  items-center flex-row">
           <View className={`flex-row items-center rounded-xl border-2  px-2 py-5 border-100 bg-100`}>
             <Pressable onPress={() => changeDate(-1)}>
-              <SimpleLineIcons name="arrow-left" size={18} className="text-default-700 dark:text-white" />
+              <SimpleLineIcon name="arrow-left" size={18} className="text-default-700 dark:text-white" />
             </Pressable>
 
             <Text className={`mx-2  font-semibold  text-200 `} > {formattedDate} </Text>
 
             <Pressable onPress={() => changeDate(1)}>
-              <SimpleLineIcons name="arrow-right" size={18} className="text-default-700 dark:text-white" />
+              <SimpleLineIcon name="arrow-right" size={18} className="text-default-700 dark:text-white" />
             </Pressable>
           </View>
 
           <Pressable className={`flex-row items-center rounded-xl border-2  px-2 py-5 ml-2 border-100 bg-100`} onPress={() => setShowGuest(true)}>
-            <Ionicons name="add" size={24} className="text-default-700 dark:text-white" />
+            <Ionicon name="add" size={24} className="text-default-700 dark:text-white" />
             <Text className={`pl-2 text-lg font-semibold text-100 `} >Guest</Text>
           </Pressable>
         </View>

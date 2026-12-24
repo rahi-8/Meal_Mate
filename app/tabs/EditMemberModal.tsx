@@ -12,15 +12,13 @@ import {
   Platform,
   Alert,
 } from "react-native";
-
-import { Ionicons, Feather } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
 import DateTimePicker, {
   DateTimePickerEvent,
 } from "@react-native-community/datetimepicker";
-
-import ProfileIcon from "../../assets/icons/profile.svg";
 import { useTheme } from "../../context/ThemeContext";
+
+import { Ionicon , FeatherIcon, Octicon} from '@/components/Icons';
 
 export interface MemberType {
   id: string;
@@ -130,8 +128,8 @@ const EditMemberModal = ({
 
   const inputContainer = "flex-row items-center rounded-lg border px-3 py-3 border-200-input ";
 
-  const inputTextColor = "text-100";
-  const labelColor = "text-100-light";
+  const inputTextclassName = "text-100";
+  const labelclassName = "text-100-light";
 
   const handleManualDateChange = (value: string) => {
     const digits = value.replace(/\D/g, "").slice(0, 8);
@@ -238,21 +236,16 @@ const EditMemberModal = ({
 
             {/* Name */}
             <View className="mb-4">
-              <Text className={`mb-2 text-sm font-medium ${labelColor}`}>
+              <Text className={`mb-2 text-sm font-medium ${labelclassName}`}>
                 Edit Name
               </Text>
 
               <View className={inputContainer}>
-                <ProfileIcon
-                  width={18}
-                  height={18}
-                  color="text-300"
-                />
+                <Octicon  className="pl-3 text-300" name="person" size={14}/>
 
                 <TextInput
-                  className={`ml-3 flex-1 text-sm ${inputTextColor}`}
+                  className={`ml-3 flex-1 text-sm ${inputTextclassName} placeholder:text-300`}
                   placeholder="e.g. Yeamin Sakib"
-                  placeholderTextColor="text-300"
                   value={name}
                   onChangeText={setName}
                   autoCapitalize="words"
@@ -263,21 +256,21 @@ const EditMemberModal = ({
 
             {/* Phone */}
             <View className="mb-4">
-              <Text className={`mb-2 text-sm font-medium ${labelColor}`}>
+              <Text className={`mb-2 text-sm font-medium ${labelclassName}`}>
                 Edit Phone Number
               </Text>
 
               <View className={inputContainer}>
-                <Feather
+                <FeatherIcon
                   name="phone"
                   size={18}
-                  color="text-300"
+                  className="text-300"
                 />
 
                 <TextInput
-                  className={`ml-3 flex-1 text-sm ${inputTextColor}`}
+                  className={`ml-3 flex-1 text-sm ${inputTextclassName} placeholder:text-300`}
                   placeholder="017XXXXXXXX"
-                  placeholderTextColor="text-300"
+
                   value={phone}
                   onChangeText={(value) =>
                     setPhone(value.replace(/[^0-9+\-\s]/g, ""))
@@ -297,15 +290,14 @@ const EditMemberModal = ({
 
             {/* Joining Date */}
             <View className="mb-5">
-              <Text className={`mb-2 text-sm font-medium ${labelColor}`}>
+              <Text className={`mb-2 text-sm font-medium ${labelclassName}`}>
                 Edit Date
               </Text>
 
               <View className={inputContainer}>
                 <TextInput
-                  className={`flex-1 text-sm ${inputTextColor}`}
+                  className={`flex-1 text-sm ${inputTextclassName} placeholder:text-300`}
                   placeholder="DD/MM/YYYY"
-                  placeholderTextColor="text-300"
                   value={joinDate}
                   onChangeText={handleManualDateChange}
                   keyboardType="number-pad"
@@ -316,10 +308,10 @@ const EditMemberModal = ({
                   onPress={() => setShowDatePicker((previous) => !previous)}
                   hitSlop={8}
                 >
-                  <Ionicons
+                  <Ionicon
                     name="calendar-outline"
                     size={22}
-                    color="text-300"
+                    className="text-300"
                   />
                 </Pressable>
               </View>
@@ -346,7 +338,7 @@ const EditMemberModal = ({
                       className="items-center border-t border-zinc-300 py-3"
                       onPress={() => setShowDatePicker(false)}
                     >
-                      <Text className={labelColor}>Done</Text>
+                      <Text className={labelclassName}>Done</Text>
                     </Pressable>
                   )}
                 </View>

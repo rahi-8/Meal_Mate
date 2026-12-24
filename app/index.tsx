@@ -1,4 +1,4 @@
-import { Ionicons, MaterialCommunityIcons } from "@expo/vector-icons";
+
 import { router } from "expo-router";
 import { useState } from "react";
 import {
@@ -10,6 +10,8 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+
+import {MaterialCommunityIcon , Ionicon} from "@/components/Icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useTheme } from "../context/ThemeContext";
 
@@ -43,15 +45,12 @@ const Login = () => {
             <View className=" py-3">
               <Text className="text-lg font-bold text-200">Email</Text>
               <View className="flex-row items-center border border-200-input rounded-md">
-                <MaterialCommunityIcons
-                  className="pl-3"
+                <MaterialCommunityIcon
+                  className="pl-3 text-300"
                   name="email-outline"
                   size={14}
                 />
-                <TextInput placeholderTextColor="text-300"
-                  placeholder="example@gmail.com"
-                  className="flex-1 py-3"
-                />
+                <TextInput  placeholder="example@gmail.com" className="flex-1 py-3 text-300 placeholder:text-300" />
               </View>
             </View>
 
@@ -60,25 +59,24 @@ const Login = () => {
 
               {/* Input + Eye-Icon*/}
               <View className="flex-row items-center border border-200-input rounded-md">
-                <MaterialCommunityIcons
-                  className="pl-3"
+                <MaterialCommunityIcon
+                  className="pl-3 text-300"
                   name="lock-outline"
                   size={14}
                 />
                 <TextInput
-                  placeholderTextColor="text-300"
                   placeholder="************"
                   secureTextEntry={!showPassword}
-                  className="flex-1 py-3 px-1"
+                  className="flex-1 py-3 px-1 text-300 placeholder:text-300"
                 />
 
                 <TouchableOpacity
                   className="px-4 py-3"
                   onPress={() => setShowPassword(!showPassword)}
                 >
-                  <Ionicons
+                  <Ionicon
                     name={showPassword ? "eye-outline" : "eye-off-outline"}
-                    size={20}
+                    size={20} className="text-300"
                   />
                 </TouchableOpacity>
               </View>

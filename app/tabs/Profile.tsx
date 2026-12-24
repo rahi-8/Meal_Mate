@@ -1,4 +1,4 @@
-import { MaterialIcons } from "@expo/vector-icons";
+
 import { router } from "expo-router";
 import React, { useState } from "react";
 import { Alert, Image, Pressable, ScrollView, Text, View } from "react-native";
@@ -11,6 +11,7 @@ import LogoutIcon from "../../assets/icons/logout.svg";
 import ProfileIcon from "../../assets/icons/profile.svg";
 import SettingIcon from "../../assets/icons/setting.svg";
 import { MaterialIcon } from "@/components/Icons";
+
 
 type MenuItemProps = {
   title: string;

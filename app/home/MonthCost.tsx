@@ -1,8 +1,9 @@
 import { View, Text, Pressable, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import React, { useMemo, useState } from 'react';
-import { MaterialIcons, SimpleLineIcons, Ionicons } from '@expo/vector-icons';
+
 import { router, useLocalSearchParams } from 'expo-router';
+import { Ionicon, MaterialIcon, SimpleLineIcon } from '@/components/Icons';
 
 
 const MEMBERS = [
@@ -126,12 +127,12 @@ const MonthCost = () => {
   };
 
   return (
-    <SafeAreaView className={`flex-1 bg-base`}>
+    <SafeAreaView className={`flex-1 bg-100 border-300-tiny`}>
       <ScrollView className={`flex-1 bg-base`} contentContainerStyle={{ paddingBottom: 100 }}>        
         <View className={` bg-base`}>
           
           <Pressable className={`flex-row items-center border-b-2 px-5 py-10 mb-3 bg-100 border-300-tiny`} onPress={() => router.push('../tabs/Home')} >
-            <MaterialIcons name="keyboard-arrow-left" size={32} color="text-300" />
+            <MaterialIcon name="keyboard-arrow-left" size={32} className="text-300" />
             <Text className={`ml-3 flex-1 text-center text-xl font-semibold text-200`}> Month Cost </Text>
             <View style={{ width: 32 }} />
           </Pressable>
@@ -141,13 +142,13 @@ const MonthCost = () => {
         <View className="m-5 ">
           <View className={`flex-row items-center justify-between rounded-xl border-2  px-4 py-5   bg-100 border-100`}>
             <Pressable onPress={() => changeMonth(-1)}>
-              <SimpleLineIcons name="arrow-left" size={18} color="text-300" />
+              <SimpleLineIcon name="arrow-left" size={18} className="text-300" />
             </Pressable>
 
             <Text className={`font-semibold text-200`}> {formattedMonth} </Text>
 
             <Pressable onPress={() => changeMonth(1)}>
-              <SimpleLineIcons name="arrow-right" size={18} color="text-300" />
+              <SimpleLineIcon name="arrow-right" size={18} className="text-300" />
             </Pressable>
           </View>
         </View>
@@ -169,7 +170,7 @@ const MonthCost = () => {
 
                 <Pressable onPress={() => toggleDate(date)} className="flex-row items-center justify-between px-3 py-4" >
                 <Text className={`text-base font-semibold text-200`}> {date} </Text>
-                <Ionicons name={isExpanded ? 'chevron-up' : 'chevron-down'} size={20} color="text-300" />
+                <Ionicon name={isExpanded ? 'chevron-up' : 'chevron-down'} size={20} className="text-300" />
                 </Pressable>
 
                 {/* Product Information */}

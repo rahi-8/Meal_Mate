@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import DateTimePicker, { DateTimePickerEvent, } from '@react-native-community/datetimepicker';
 import { BlurView } from 'expo-blur';
 import { useState } from 'react';
@@ -14,6 +13,7 @@ import {
     View,
 } from 'react-native';
 import { useTheme } from "../../context/ThemeContext";
+import { Ionicon,  } from '@/components/Icons';
 
 
 const cn = (...classes: (string | false | null | undefined)[]) =>
@@ -221,7 +221,7 @@ const AddPaymentModal = ({
                 <TextInput className={`ml-1 flex-1 py-1 text-sm text-100-light`} placeholder="DD/MM/YYYY" placeholderTextColor={isDark ? "#A1A1AA" : "#71717A"} value={joinDate} onChangeText={handleManualDateChange} keyboardType="number-pad" maxLength={10} onFocus={() => setShowDatePicker(false)} />
 
                 <Pressable onPress={() => { setShowDropdown(false); setShowDatePicker((previous) => !previous); }} hitSlop={8} >
-                  <Ionicons name="calendar-outline" size={22} className="text-300" />
+                  <Ionicon name="calendar-outline" size={22} className="text-300" />
                 </Pressable>
               </View>
 
@@ -251,7 +251,7 @@ const AddPaymentModal = ({
                 onPress={() => { setShowDatePicker(false); setShowDropdown((previous) => !previous); }} >
                 <Text className={cn( "text-sm", selectedMember ? "text-100-light" : isDark ? "text-default-400" : "text-default-500" )} > {selectedMember?.name ?? "Select Member"} </Text>
 
-                <Ionicons name={showDropdown ? "chevron-up" : "chevron-down"} size={20} className="text-300" />
+                <Ionicon name={showDropdown ? "chevron-up" : "chevron-down"} size={20} className="text-300" />
               </Pressable>
 
               {/* Member Dropdown */}
@@ -273,7 +273,7 @@ const AddPaymentModal = ({
                         <Text className={`flex-1 text-sm text-100-light`} > {member.name} </Text>
 
                         {selectedMemberId === member.id && (
-                          <Ionicons name="checkmark" size={20} className="text-100" />
+                          <Ionicon name="checkmark" size={20} className="text-100" />
                         )}
                       </Pressable>
                     ))
@@ -298,8 +298,7 @@ const AddPaymentModal = ({
 
 
             {/* Add Payment */}
-            <Pressable className={cn( 'items-center rounded-lg py-5', isValid ? "bg-black" : isDark ? "bg-black/50" : "bg-black/40" ) }
-              disabled={!isValid}
+            <Pressable className=" items-center rounded-lg py-5 bg-black border-default-900"
               onPress={handleAdd} 
             >
               <Text className={`text-sm font-semibold text-inverted`}> Add Payment </Text>
