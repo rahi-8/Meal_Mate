@@ -1,16 +1,10 @@
-
 import { router } from "expo-router";
 import React, { useState } from "react";
 import { Alert, Image, Pressable, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-
 import { useTheme } from "../../context/ThemeContext";
 
-import InfocircleIcon from "../../assets/icons/info-circle.svg";
-import LogoutIcon from "../../assets/icons/logout.svg";
-import ProfileIcon from "../../assets/icons/profile.svg";
-import SettingIcon from "../../assets/icons/setting.svg";
-import { MaterialIcon } from "@/components/Icons";
+import { MaterialIcon , ProfileIcon, LogoutIcon, SettingIcon , InfocircleIcon} from "@/components/Icons";
 
 
 type MenuItemProps = {
@@ -51,9 +45,9 @@ const Profile = () => {
 
   const { theme } = useTheme();
 
-  const isDark = theme === "dark";
 
-  const logoutColor = isDark ? "#F871A0" : "#C20E4D";
+
+
 
   // Logout Function
   const handleLogout = () => {
@@ -110,6 +104,7 @@ const Profile = () => {
               title="Settings"
               Icon={SettingIcon}
               onPress={() => router.push("/profile/setting")}
+
             />
 
             <ProfileMenuItem
@@ -123,9 +118,9 @@ const Profile = () => {
               className="m-10 flex-row items-center justify-center"
               onPress={handleLogout}
             >
-              <LogoutIcon width={24} height={24} color={logoutColor} />
+              <LogoutIcon width={24} height={24} className="text-danger-600" />
 
-              <Text className="ml-3 font-medium" style={{ color: logoutColor }}>
+              <Text className="ml-3 font-medium text-danger-600" >
                 Logout
               </Text>
             </Pressable>

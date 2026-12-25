@@ -708,3 +708,174 @@ function WalletMinusBase(props: IconProps) {
 export const WalletMinus = cssInterop(WalletMinusBase, {
   className: "style",
 })
+
+
+// ================= ProfileIcon ICON =================
+
+function ProfileIconBase(props: IconProps) {
+  const resolvedColor = getIconColor(props)
+
+  return (
+    <Svg
+      width={20}
+      height={20}
+      viewBox="0 0 20 20"
+      fill="none"
+      {...props}
+    >
+      <Path
+        d="M10.133 9.058a1.515 1.515 0 00-.275 0A3.683 3.683 0 016.3 5.367c0-2.042 1.65-3.7 3.7-3.7a3.696 3.696 0 01.133 7.392zM5.967 12.133c-2.017 1.35-2.017 3.55 0 4.892 2.291 1.533 6.05 1.533 8.341 0 2.017-1.35 2.017-3.55 0-4.892-2.283-1.525-6.041-1.525-8.341 0z"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  )
+}
+
+export const ProfileIcon = cssInterop(ProfileIconBase, {
+  className: "style",
+})
+
+
+// ================= SettingIcon ICON =================
+
+function SettingIconBase(props: IconProps) {
+  const resolvedColor = getIconColor(props)
+
+  return (
+    <Svg
+      width={20}
+      height={20}
+      viewBox="0 0 20 20"
+      fill="none"
+      {...props}
+    >
+      <Path
+        d="M2.5 7.592V12.4c0 1.767 0 1.767 1.667 2.892l4.583 2.65c.692.4 1.817.4 2.5 0l4.583-2.65c1.667-1.125 1.667-1.125 1.667-2.884V7.592c0-1.759 0-1.759-1.667-2.884l-4.583-2.65c-.683-.4-1.808-.4-2.5 0l-4.583 2.65C2.5 5.833 2.5 5.833 2.5 7.592z"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <Path
+        d="M10 12.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  )
+}
+
+export const SettingIcon = cssInterop(SettingIconBase, {
+  className: "style",
+})
+
+
+
+// ================= LogoutIcon ICON =================
+
+function LogoutIconBase(props: IconProps) {
+  const resolvedColor = getIconColor(props)
+
+  return (
+    <Svg
+      width={20}
+      height={20}
+      viewBox="0 0 20 20"
+      fill="none"
+      {...props}
+    >
+      <Path
+        d="M12.584 13.7c-.259 3-1.8 4.225-5.175 4.225H7.3c-3.725 0-5.216-1.492-5.216-5.217V7.275c0-3.725 1.491-5.217 5.216-5.217h.109c3.35 0 4.891 1.209 5.166 4.159M7.5 10h9.483M15.125 12.792L17.916 10l-2.791-2.792"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  )
+}
+
+
+
+export const LogoutIcon = cssInterop(LogoutIconBase, {
+  className: "style",
+})
+
+
+// ================= InfocircleIcon ICON =================
+
+function InfocircleIconBase(props: IconProps) {
+  const resolvedColor = getIconColor(props)
+
+  return (
+    <Svg
+      width={20}
+      height={20}
+      viewBox="0 0 20 20"
+      fill="none"
+      {...props}
+    >
+      <Path
+        d="M10 18.333c4.583 0 8.333-3.75 8.333-8.333S14.583 1.667 10 1.667 1.667 5.417 1.667 10s3.75 8.333 8.333 8.333zM10 6.667v4.166"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <Path
+        d="M9.996 13.333h.007"
+        stroke="currentColor"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  )
+}
+
+export const InfocircleIcon = cssInterop(InfocircleIconBase, {
+  className: "style",
+})
+
+
+// ================= SunIcon ICON =================
+
+function SunIconBase(props: IconProps) {
+  const resolvedColor = getIconColor(props)
+
+  return (
+    <Svg
+      width={20}
+      height={20}
+      viewBox="0 0 20 20"
+      fill="none"
+      {...props}
+    >
+      <Path
+        d="M10 15.417a5.417 5.417 0 100-10.834 5.417 5.417 0 000 10.834z"
+        stroke="currentColor"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <Path
+        d="M15.95 15.95l-.108-.108m0-11.684l.108-.108-.108.108zM4.05 15.95l.108-.108-.108.108zM10 1.733v-.066.066zm0 16.6v-.066.066zM1.733 10h-.067.067zm16.6 0h-.066.066zM4.158 4.158L4.05 4.05l.108.108z"
+        stroke="currentColor"
+        strokeWidth={2}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </Svg>
+  )
+}
+
+
+
+export const SunIcon = cssInterop(SunIconBase, {
+  className: "style",
+})

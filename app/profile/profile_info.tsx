@@ -1,9 +1,3 @@
-import {
-  AntDesign,
-  Feather,
-  MaterialCommunityIcons,
-  MaterialIcons,
-} from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useState } from "react";
 import {
@@ -17,7 +11,13 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-import ProfileIcon from "../../assets/icons/profile.svg";
+import {
+  AntDesignIcon,
+  FeatherIcon,
+  MaterialCommunityIcon,
+  MaterialIcon,
+  ProfileIcon,
+} from "@/components/Icons";
 
 type Field = "name" | "email" | "phone";
 
@@ -30,9 +30,9 @@ interface EditButtonProps {
 const EditButton = ({ field, activeField, onToggle }: EditButtonProps) => (
   <Pressable onPress={() => onToggle(field)} hitSlop={10}>
     {activeField === field ? (
-      <MaterialIcons name="check" size={26} className="text-100" />
+      <MaterialIcon name="check" size={26} className="text-100" />
     ) : (
-      <AntDesign name="edit" size={24} className="text-300" />
+      <AntDesignIcon name="edit" size={24} className="text-300" />
     )}
   </Pressable>
 );
@@ -67,7 +67,7 @@ const ProfileInfo = () => {
               className="flex-row items-center px-5 py-10 bg-100 border-b-2 border-300-tiny"
               onPress={goBack}
             >
-              <MaterialIcons
+              <MaterialIcon
                 name="keyboard-arrow-left"
                 size={32}
                 className="text-100"
@@ -111,7 +111,7 @@ const ProfileInfo = () => {
           <View className="px-5 pt-4">
             <Text className="mb-2 text-lg font-normal text-300">Email</Text>
             <View className="flex-row items-center rounded-2xl border-2 px-4 py-5 bg-100 border-200-input">
-              <MaterialCommunityIcons
+              <MaterialCommunityIcon
                 name="email-outline"
                 size={24}
                 className="text-300"
@@ -147,7 +147,7 @@ const ProfileInfo = () => {
               Phone Number
             </Text>
             <View className="flex-row items-center rounded-2xl border-2 px-4 py-5 bg-100 border-200-input">
-              <Feather name="phone" size={24} className="text-300" />
+              <FeatherIcon name="phone" size={24} className="text-300" />
 
               {editField === "phone" ? (
                 <TextInput
